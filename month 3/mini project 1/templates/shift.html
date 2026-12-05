@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Shifts | VolunteerConnect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f0ff;
+            margin: 0;
+            padding: 30px;
+        }
+        h1 {
+            color: #54258a;
+            text-align: center;
+        }
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+        .shift-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        .shift-card h2 {
+            color: #54258a;
+        }
+        button {
+            background: #6c3bb5;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #4e278b;
+        }
+        .error {
+            color: #c62828;
+            text-align: center;
+            font-weight: bold;
+        }
+        .back {
+            color: #54258a;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Available Volunteer Shifts</h1>
+
+    <div class="container">
+
+        <a class="back" href="{% url 'dashboard' %}">← Back to Dashboard</a>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% for shift in shifts %}
+            <div class="shift-card">
+                <h2>{{ shift.shift_name }}</h2>
+
+                <p><strong>Event:</strong> {{ shift.event.event_name }}</p>
+                <p><strong>Date:</strong> {{ shift.event.event_date }}</p>
+                <p><strong>Location:</strong> {{ shift.event.location }}</p>
+                <p><strong>Start:</strong> {{ shift.start_time }}</p>
+                <p><strong>End:</strong> {{ shift.end_time }}</p>
+                <p><strong>Capacity:</strong> {{ shift.capacity }}</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="shift_id" value="{{ shift.id }}">
+                    <button type="submit">Book This Shift</button>
+                </form>
+            </div>
+        {% empty %}
+            <p>No shifts are available currently.</p>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
