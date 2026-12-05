@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Attendance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3efff;
+            padding: 40px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        h2 {
+            text-align: center;
+            color: #5b35a5;
+        }
+        .card {
+            padding: 18px;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+        button {
+            background: #6842b8;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        select {
+            padding: 9px;
+            margin: 10px;
+        }
+        .back {
+            display: block;
+            margin-top: 20px;
+            color: #6842b8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Manage Volunteer Attendance</h2>
+
+    {% for signup in signups %}
+        <div class="card">
+            <h3>{{ signup.volunteer.full_name }}</h3>
+            <p>Event: {{ signup.shift.event.event_name }}</p>
+            <p>Shift: {{ signup.shift.shift_name }}</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="signup_id"
+                       value="{{ signup.id }}">
+
+                <select name="status">
+                    <option value="present">Present</option>
+                    <option value="absent">Absent</option>
+                </select>
+
+                <button type="submit">Save Attendance</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>No volunteer bookings available.</p>
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}" class="back">
+        Back to Dashboard
+    </a>
+</div>
+
+</body>
+</html>

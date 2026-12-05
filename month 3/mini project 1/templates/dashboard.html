@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ff;
+        }
+
+        header {
+            background: #6b21a8;
+            color: white;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #581c87;
+            margin-bottom: 10px;
+        }
+
+        .welcome {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #7e22ce;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            padding: 9px 18px;
+            border-radius: 6px;
+        }
+
+        hr {
+            margin: 12px 0;
+            border: 0;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">VolunteerConnect</h2>
+
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+
+    {% if request.user.groups.all.0.name == "Organizer" or request.user.is_superuser %}
+        <a href="{% url 'create_event' %}" class="logout">Create Event</a>
+        <a href="{% url 'create_shift' %}" class="logout">Create Shift</a>
+        <a href="{% url 'manage_attendance' %}" class="logout">Manage Attendance</a>
+        <a href="{% url 'create_zone' %}" class="logout">Create Zone</a>
+        <a href="{% url 'create_announcement' %}" class="logout">Create Announcement</a>
+    {% else %}
+        <a href="{% url 'shifts' %}" class="logout">Book a Shift</a>
+    {% endif %}
+</header>
+
+<div class="container">
+
+    <h2>Welcome, {{ request.user.username }}!</h2>
+    <p class="welcome">Your VolunteerConnect Dashboard</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Available Events</h3>
+
+            {% for event in events %}
+                <p><b>{{ event.event_name }}</b></p>
+                <p>Date: {{ event.event_date }}</p>
+                <p>Location: {{ event.location }}</p>
+                <hr>
+            {% empty %}
+                <p>No events available currently.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <h3>My Shifts</h3>
+
+            {% for signup in my_shifts %}
+                <p>{{ signup.shift.shift_name }}</p>
+                <p>Event: {{ signup.shift.event.event_name }}</p>
+                <p>Start: {{ signup.shift.start_time }}</p>
+                <p>Status: {{ signup.status }}</p>
+                <hr>
+            {% empty %}
+                <p>No shifts assigned yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+
+            {% for attendance in my_attendance %}
+                <p>Shift: {{ attendance.signup.shift.shift_name }}</p>
+                <p>Present: {{ attendance.is_present|yesno:"Yes,No" }}</p>
+                <p>Check-in: {{ attendance.check_in_time|default:"Not checked in" }}</p>
+                <p>Check-out: {{ attendance.check_out_time|default:"Not checked out" }}</p>
+                <hr>
+            {% empty %}
+                <p>No attendance records available.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <h3>Announcements</h3>
+
+            {% for announcement in announcements %}
+                <h4>{{ announcement.title }}</h4>
+                <p>{{ announcement.message }}</p>
+                <hr>
+            {% empty %}
+                <p>No announcements available.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <h3>Zones</h3>
+
+            {% for zone in zones %}
+                <h4>{{ zone.zone_name }}</h4>
+                <p>Event: {{ zone.event.event_name }}</p>
+                <p>{{ zone.description }}</p>
+                <hr>
+            {% empty %}
+                <p>No zones available.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
