@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | VolunteerConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(120deg, #e9e8ff, #f5f7fc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            color: #5145cd;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #202b45;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #667085;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: 600;
+            color: #344054;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d0d5dd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            border-color: #5145cd;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #5145cd;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4035ad;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #667085;
+        }
+
+        .footer a {
+            color: #5145cd;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="logo">VolunteerConnect.</div>
+
+        <h2>Create Your Account</h2>
+        <p class="subtitle">Join us and make a positive difference!</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {% if error %}
+            <p style="color:red;">{{ error }}</p>
+            {% endif %}
+            {% if success %}
+            <p style="color:green;">{{ success }}</p>
+            {% endif %}
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" placeholder="Enter your full name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Create a username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Create a password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" placeholder="Confirm your password" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <div class="footer">
+            Already have an account? <a href="/login/">Login</a>
+        </div>
+
+    </div>
+</body>
+</html>
