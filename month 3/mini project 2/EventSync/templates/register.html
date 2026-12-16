@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}EventSync | Event Registration{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <span class="eyebrow">JOIN AN EVENT</span>
+    <h1>Event <span>Registration</span></h1>
+    <p>Register for your favourite events and receive your unique check-in code.</p>
+</section>
+
+<section class="form-section">
+    <div class="form-card">
+        <div class="form-card-heading">
+            <div class="event-symbol">✦</div>
+            <h2>Participant Details</h2>
+            <p>Fill in your details to reserve your spot.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="workshop_id">Select Event</label>
+                <select id="workshop_id" name="workshop_id" required>
+                    <option value="">Choose an event</option>
+
+                    {% for event in workshops %}
+                    <option value="{{ event.id }}">
+                        {{ event.title }} — {{ event.capacity }} seats
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                Complete Registration →
+            </button>
+
+        </form>
+
+        <p class="form-note">
+            Your unique check-in code will be generated after registration.
+        </p>
+    </div>
+</section>
+
+{% endblock %}

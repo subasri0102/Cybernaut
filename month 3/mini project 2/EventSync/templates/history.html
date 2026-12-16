@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}EventSync | Activity History{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <span class="eyebrow">SYSTEM ACTIVITY</span>
+    <h1>Activity <span>History</span></h1>
+    <p>Track participant registrations and event check-in activities.</p>
+</section>
+
+<section class="history-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Recent Activities</h2>
+            <p>Latest 100 system records</p>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="text-link">
+            Back to Dashboard →
+        </a>
+    </div>
+
+    <div class="history-card">
+
+        {% if logs %}
+        <div class="table-wrapper">
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Participant</th>
+                        <th>Event</th>
+                        <th>Activity</th>
+                        <th>Details</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>
+                            <div class="participant-cell">
+                                <div class="participant-avatar">
+                                    {{ (log.participant_name or "U")[0]|upper }}
+                                </div>
+                                <strong>{{ log.participant_name or "Unknown" }}</strong>
+                            </div>
+                        </td>
+
+                        <td>{{ log.workshop_title or "Event unavailable" }}</td>
+
+                        <td>
+                            {% if log.action == "Registration" %}
+                                <span class="activity-badge registration-badge">
+                                    Registration
+                                </span>
+                            {% elif log.action == "Check-in" %}
+                                <span class="activity-badge checkin-badge">
+                                    Check-in
+                                </span>
+                            {% else %}
+                                <span class="activity-badge">
+                                    {{ log.action }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ log.details or "-" }}</td>
+
+                        <td class="date-cell">
+                            {{ log.created_at }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <div class="event-symbol">◷</div>
+            <h3>No Activity Yet</h3>
+            <p>Registration and check-in activities will appear here.</p>
+            <a href="{{ url_for('register') }}" class="btn btn-primary">
+                Register for an Event
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

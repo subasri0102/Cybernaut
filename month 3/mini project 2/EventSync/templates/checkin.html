@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block title %}Check-In | EventSync{% endblock %}
+
+{% block content %}
+
+<section class="form-page">
+
+    <div class="form-intro">
+        <span class="eyebrow">QUICK ATTENDANCE</span>
+        <h1>Workshop <span>Check-In</span></h1>
+        <p>Verify your registration and confirm your attendance.</p>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-heading">
+            <div class="form-icon">✓</div>
+            <div>
+                <h2>Participant Verification</h2>
+                <p>Enter your unique registration code.</p>
+            </div>
+        </div>
+
+        <form method="POST">
+
+            <div class="input-group">
+                <label for="code">Unique Participant Code</label>
+                <input
+                    type="text"
+                    id="code"
+                    name="code"
+                    placeholder="Enter your check-in code"
+                    required
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="workshop_id">Select Workshop</label>
+                <select id="workshop_id" name="workshop_id" required>
+                    <option value="">Choose your workshop</option>
+
+                    {% for workshop in workshops %}
+                    <option value="{{ workshop.id }}">
+                        {{ workshop.title }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <button type="submit" class="form-submit">
+                Confirm Check-In →
+            </button>
+
+        </form>
+
+        <div class="form-note">
+            <span>🔒</span>
+            Each participant can check in only once per workshop.
+        </div>
+
+    </div>
+
+    <div class="form-bottom">
+        Not registered yet?
+        <a href="{{ url_for('register') }}">Register Now →</a>
+    </div>
+
+</section>
+
+{% endblock %}

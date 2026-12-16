@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}EventSync | Registration Successful{% endblock %}
+
+{% block content %}
+
+<section class="success-section">
+    <div class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <span class="eyebrow">REGISTRATION COMPLETED</span>
+
+        <h1>You're <span>Registered!</span></h1>
+
+        <p>
+            Congratulations {{ name }}! Your registration has been
+            successfully completed.
+        </p>
+
+        <div class="success-event">
+            <span>YOUR EVENT</span>
+            <h2>{{ workshop.title }}</h2>
+            <p>{{ workshop.description }}</p>
+        </div>
+
+        <div class="code-container">
+            <span>YOUR UNIQUE CHECK-IN CODE</span>
+            <div class="registration-code">{{ code }}</div>
+            <p>Keep this code safe. You need it to check in at the event.</p>
+        </div>
+
+        <div class="success-actions">
+            <a href="{{ url_for('checkin') }}" class="btn btn-primary">
+                Go to Check-in →
+            </a>
+
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

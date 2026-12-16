@@ -1,0 +1,302 @@
+
+{% extends "base.html" %}
+
+{% block title %}EventSync | Event Management{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">EVENT MANAGEMENT SYSTEM</span>
+        <h1>Every Event.<br><span>One Smart Platform.</span></h1>
+        <p>Create events, manage registrations and monitor attendance through one simple dashboard.</p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Register for Event</a>
+            <a href="{{ url_for('checkin') }}" class="btn btn-secondary">Check In</a>
+        </div>
+    </div>
+
+    <div class="hero-decoration">
+        <div class="hero-circle">ES</div>
+        <span class="floating-label">Plan. Connect. Celebrate.</span>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="stat-card">
+        <span class="stat-icon">✦</span>
+        <p>Total Events</p>
+        <h2 id="totalEvents">{{ workshops|length }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon">♙</span>
+        <p>Total Registrations</p>
+        <h2 id="totalRegistered">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon">✓</span>
+        <p>People Checked In</p>
+        <h2 id="totalCheckedIn">0</h2>
+    </div>
+</section>
+
+<section class="events-section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">DISCOVER</span>
+            <h2>Upcoming Events</h2>
+            <p>Explore and manage all your events.</p>
+        </div>
+
+        <a href="{{ url_for('register') }}" class="text-link">Explore Events →</a>
+    </div>
+
+    <div class="events-grid" id="eventsGrid">
+
+        {% for event in workshops %}
+        <article class="event-card">
+
+            <div class="event-card-top">
+                <span class="event-tag">EVENT #{{ event.id }}</span>
+                <span class="event-status">Active</span>
+            </div>
+
+            <div class="event-symbol">✦</div>
+
+            <h3>{{ event.title }}</h3>
+
+            <p class="event-description">
+                {{ event.description or "Join us for this exciting event." }}
+            </p>
+
+            <div class="event-details">
+                <div>
+                    <span>Registrations</span>
+                    <strong>{{ event.registered_count }}</strong>
+                </div>
+
+                <div>
+                    <span>Checked In</span>
+                    <strong>{{ event.checked_in_count }}</strong>
+                </div>
+
+                <div>
+                    <span>Capacity</span>
+                    <strong>{{ event.capacity }}</strong>
+                </div>
+            </div>
+
+            <div class="capacity-track">
+                <div class="capacity-fill"
+                     style="width: 0%;"
+                     data-registered="{{ event.registered_count }}"
+                     data-capacity="{{ event.capacity }}">
+                </div>
+            </div>
+
+            <a href="{{ url_for('register') }}" class="event-link">
+                Register Now →
+            </a>
+
+        </article>
+        {% else %}
+        <div class="empty-state">
+            <h3>No Events Yet</h3>
+            <p>Create your first event using the form below.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+<section class="create-event-section">
+    <div class="create-event-info">
+        <span class="eyebrow">GET STARTED</span>
+        <h2>Create a New Event</h2>
+        <p>
+            Organising a symposium, hackathon, tech fest or guest lecture?
+            Add it to EventSync and start managing registrations.
+        </p>
+    </div>
+
+    <form action="{{ url_for('create_workshop') }}"
+          method="POST" class="event-form">
+
+        <div class="form-group">
+            <label for="title">Event Name</label>
+            <input type="text" id="title" name="title"
+                   placeholder="Enter event name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+                      rows="3" placeholder="Describe your event"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="capacity">Maximum Participants</label>
+            <input type="number" id="capacity" name="capacity"
+                   min="1" placeholder="Enter capacity" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            + Create Event
+        </button>
+    </form>
+</section>
+
+<section class="quick-links">
+
+    <a href="{{ url_for('register') }}" class="quick-link">
+        <span>01</span>
+        <div>
+            <h3>Event Registration</h3>
+            <p>Register participants for events.</p>
+        </div>
+        <strong>→</strong>
+    </a>
+
+    <a href="{{ url_for('checkin') }}" class="quick-link">
+        <span>02</span>
+        <div>
+            <h3>Smart Check-in</h3>
+            <p>Verify participant codes and record attendance.</p>
+        </div>
+        <strong>→</strong>
+    </a>
+
+    <a href="{{ url_for('history') }}" class="quick-link">
+        <span>03</span>
+        <div>
+            <h3>Activity History</h3>
+            <p>View registration and check-in records.</p>
+        </div>
+        <strong>→</strong>
+    </a>
+
+</section>
+
+<script>
+async function updateDashboard() {
+    try {
+        const response = await fetch("{{ url_for('api_dashboard') }}");
+
+        if (!response.ok) {
+            throw new Error("Dashboard update failed");
+        }
+
+        const events = await response.json();
+
+        const registered = events.reduce(
+            (sum, event) => sum + Number(event.registered_count), 0
+        );
+
+        const checkedIn = events.reduce(
+            (sum, event) => sum + Number(event.checked_in_count), 0
+        );
+
+        document.getElementById("totalEvents").textContent = events.length;
+        document.getElementById("totalRegistered").textContent = registered;
+        document.getElementById("totalCheckedIn").textContent = checkedIn;
+
+        const grid = document.getElementById("eventsGrid");
+        grid.innerHTML = "";
+
+        if (events.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "No Events Yet";
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = "Create your first event using the form below.";
+
+            empty.append(heading, paragraph);
+            grid.appendChild(empty);
+            return;
+        }
+
+        events.forEach(event => {
+            const percentage = event.capacity > 0
+                ? Math.min(Number(event.registered_count) * 100 / Number(event.capacity), 100)
+                : 0;
+
+            const card = document.createElement("article");
+            card.className = "event-card";
+
+            const top = document.createElement("div");
+            top.className = "event-card-top";
+
+            const tag = document.createElement("span");
+            tag.className = "event-tag";
+            tag.textContent = `EVENT #${event.id}`;
+
+            const status = document.createElement("span");
+            status.className = "event-status";
+            status.textContent = "Active";
+
+            top.append(tag, status);
+
+            const symbol = document.createElement("div");
+            symbol.className = "event-symbol";
+            symbol.textContent = "✦";
+
+            const heading = document.createElement("h3");
+            heading.textContent = event.title;
+
+            const description = document.createElement("p");
+            description.className = "event-description";
+            description.textContent = event.description || "Join us for this exciting event.";
+
+            const details = document.createElement("div");
+            details.className = "event-details";
+
+            [
+                ["Registrations", event.registered_count],
+                ["Checked In", event.checked_in_count],
+                ["Capacity", event.capacity]
+            ].forEach(([label, value]) => {
+                const item = document.createElement("div");
+                const small = document.createElement("span");
+                const strong = document.createElement("strong");
+
+                small.textContent = label;
+                strong.textContent = value;
+
+                item.append(small, strong);
+                details.appendChild(item);
+            });
+
+            const track = document.createElement("div");
+            track.className = "capacity-track";
+
+            const fill = document.createElement("div");
+            fill.className = "capacity-fill";
+            fill.style.width = `${percentage}%`;
+
+            track.appendChild(fill);
+
+            const link = document.createElement("a");
+            link.href = "{{ url_for('register') }}";
+            link.className = "event-link";
+            link.textContent = "Register Now →";
+
+            card.append(top, symbol, heading, description, details, track, link);
+            grid.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Dashboard update error:", error);
+    }
+}
+
+updateDashboard();
+setInterval(updateDashboard, 3000);
+</script>
+
+{% endblock %}
