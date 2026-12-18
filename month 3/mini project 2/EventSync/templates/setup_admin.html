@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Admin | EventSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .setup-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(128,101,255,0.16), transparent 32%),
+                radial-gradient(circle at 85% 85%, rgba(32,201,216,0.10), transparent 30%),
+                var(--background);
+        }
+
+        .setup-card {
+            width: 100%;
+            max-width: 490px;
+            padding: 42px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+        }
+
+        .setup-brand {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 35px;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .setup-brand-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 25px;
+        }
+
+        .setup-brand span {
+            color: var(--primary-light);
+        }
+
+        .setup-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .setup-heading .eyebrow {
+            margin-bottom: 10px;
+        }
+
+        .setup-heading h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .setup-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .setup-form .form-group {
+            margin-bottom: 19px;
+        }
+
+        .setup-form .form-group input {
+            width: 100%;
+        }
+
+        .setup-button {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .setup-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .setup-flash {
+            padding: 13px 15px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            background: rgba(255,101,125,0.10);
+            border: 1px solid rgba(255,101,125,0.25);
+            color: var(--danger);
+            font-size: 13px;
+        }
+
+        @media (max-width: 500px) {
+            .setup-card {
+                padding: 28px 22px;
+            }
+
+            .setup-heading h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="setup-page">
+        <section class="setup-card">
+
+            <div class="setup-brand">
+                <div class="setup-brand-icon">E</div>
+                <div>Event<span>Sync</span></div>
+            </div>
+
+            <div class="setup-heading">
+                <span class="eyebrow">ADMINISTRATOR SETUP</span>
+                <h1>Create Admin Account</h1>
+                <p>Set up your secure EventSync administrator account.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="setup-flash">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form class="setup-form" method="POST" action="{{ url_for('setup_admin') }}">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" minlength="8" required>
+                </div>
+
+                <button type="submit" class="btn setup-button">
+                    Create Admin Account
+                </button>
+
+            </form>
+
+            <div class="setup-note">
+                <span>🔒</span>
+                EventSync · Secure Administrator Setup
+            </div>
+
+        </section>
+    </main>
+</body>
+</html>

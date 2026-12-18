@@ -1,0 +1,138 @@
+
+{% extends "base.html" %}
+
+{% block title %}Participant Dashboard | EventSync{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <span class="eyebrow">PARTICIPANT PORTAL</span>
+    <h1>My <span>Dashboard</span></h1>
+    <p>Track your event registrations and check-in status in one place.</p>
+</section>
+
+<section class="stats-section">
+    <div class="stat-card">
+        <span class="stat-icon">✦</span>
+        <p>My Registrations</p>
+        <h2>{{ registrations|length }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon">✓</span>
+        <p>Checked In</p>
+        <h2>{{ registrations|selectattr('checked_in_at')|list|length }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon">◷</span>
+        <p>Pending Check-in</p>
+        <h2>{{ registrations|rejectattr('checked_in_at')|list|length }}</h2>
+    </div>
+</section>
+
+<section class="events-section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR ACTIVITIES</span>
+            <h2>My Registered Events</h2>
+            <p>Events you have successfully registered for.</p>
+        </div>
+
+        <a href="{{ url_for('register') }}" class="text-link">Explore Events →</a>
+    </div>
+
+    <div class="events-grid">
+
+        {% for event in registrations %}
+        <article class="event-card">
+
+            <div class="event-card-top">
+                <span class="event-tag">EVENT #{{ event.workshop_id }}</span>
+
+                {% if event.checked_in_at %}
+                <span class="event-status">Checked In</span>
+                {% else %}
+                <span class="event-status">Registered</span>
+                {% endif %}
+            </div>
+
+            <div class="event-symbol">✦</div>
+
+            <h3>{{ event.title }}</h3>
+
+            <p class="event-description">
+                {{ event.description or "Join us for this exciting event." }}
+            </p>
+
+            <div class="event-details">
+                <div>
+                    <span>Registration</span>
+                    <strong>Confirmed</strong>
+                </div>
+
+                <div>
+                    <span>Check-in</span>
+                    <strong>
+                        {% if event.checked_in_at %}
+                        Completed
+                        {% else %}
+                        Pending
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+
+            {% if event.checked_in_at %}
+            <div class="event-link">✓ Check-in Completed</div>
+            {% else %}
+            <a href="{{ url_for('checkin') }}" class="event-link">
+                Go to Check-in →
+            </a>
+            {% endif %}
+
+        </article>
+
+        {% else %}
+        <div class="empty-state">
+            <h3>No Registrations Yet</h3>
+            <p>You haven't registered for any events.</p>
+            <a href="{{ url_for('register') }}" class="btn btn-primary">
+                Explore Events
+            </a>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+<section class="quick-links">
+    <a href="{{ url_for('register') }}" class="quick-link">
+        <span>01</span>
+        <div>
+            <h3>Explore Events</h3>
+            <p>Discover and register for upcoming events.</p>
+        </div>
+        <strong>→</strong>
+    </a>
+
+    <a href="{{ url_for('checkin') }}" class="quick-link">
+        <span>02</span>
+        <div>
+            <h3>Event Check-in</h3>
+            <p>Complete your event check-in.</p>
+        </div>
+        <strong>→</strong>
+    </a>
+
+    <a href="{{ url_for('history') }}" class="quick-link">
+        <span>03</span>
+        <div>
+            <h3>Activity History</h3>
+            <p>View your event activity records.</p>
+        </div>
+        <strong>→</strong>
+    </a>
+</section>
+
+{% endblock %}
