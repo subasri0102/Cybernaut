@@ -16,7 +16,7 @@
         <div class="form-card-heading">
             <div class="event-symbol">✦</div>
             <h2>Participant Details</h2>
-            <p>Fill in your details to reserve your spot.</p>
+            <p>Create your participant account and reserve your spot.</p>
         </div>
 
         <form method="POST" action="{{ url_for('register') }}">
@@ -34,6 +34,21 @@
             </div>
 
             <div class="form-group">
+                <label for="password">Create Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Minimum 8 characters"
+                       minlength="8" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password"
+                       name="confirm_password"
+                       placeholder="Re-enter your password"
+                       minlength="8" required>
+            </div>
+
+            <div class="form-group">
                 <label for="workshop_id">Select Event</label>
                 <select id="workshop_id" name="workshop_id" required>
                     <option value="">Choose an event</option>
@@ -47,13 +62,14 @@
             </div>
 
             <button type="submit" class="btn btn-primary btn-full">
-                Complete Registration →
+                Create Account & Register →
             </button>
 
         </form>
 
         <p class="form-note">
             Your unique check-in code will be generated after registration.
+            Keep it safe for event check-in.
         </p>
     </div>
 </section>
