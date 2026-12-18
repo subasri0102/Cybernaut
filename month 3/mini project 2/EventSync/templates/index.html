@@ -105,13 +105,14 @@
         {% else %}
         <div class="empty-state">
             <h3>No Events Yet</h3>
-            <p>Create your first event using the form below.</p>
+            <p>No events are available right now.</p>
         </div>
         {% endfor %}
 
     </div>
 </section>
 
+{% if session.get("role") in ["admin", "organizer"] %}
 <section class="create-event-section">
     <div class="create-event-info">
         <span class="eyebrow">GET STARTED</span>
@@ -148,6 +149,7 @@
         </button>
     </form>
 </section>
+{% endif %}
 
 <section class="quick-links">
 
@@ -164,7 +166,7 @@
         <span>02</span>
         <div>
             <h3>Smart Check-in</h3>
-            <p>Verify participant codes and record attendance.</p>
+            <p>Verify participant codes and record check-in.</p>
         </div>
         <strong>→</strong>
     </a>
@@ -214,7 +216,7 @@ async function updateDashboard() {
             heading.textContent = "No Events Yet";
 
             const paragraph = document.createElement("p");
-            paragraph.textContent = "Create your first event using the form below.";
+            paragraph.textContent = "No events are available right now.";
 
             empty.append(heading, paragraph);
             grid.appendChild(empty);
