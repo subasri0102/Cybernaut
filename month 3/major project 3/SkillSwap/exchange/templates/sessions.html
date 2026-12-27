@@ -1,0 +1,187 @@
+{% extends 'exchange/base.html' %}
+
+{% block content %}
+
+<span class="eyebrow">SESSION WORKSPACE</span>
+<h1>Sessions & requests</h1>
+
+{% for s in sessions %}
+
+<article>
+
+    <div class="heading">
+        <h2>{{ s.skill }}</h2>
+        <span class="pill">{{ s.status }}</span>
+    </div>
+
+    <p>
+        {{ s.learner.username }} (learner)
+        ↔
+        {{ s.mentor.username }} (mentor)
+    </p>
+
+    <p>
+        {{ s.start }} – {{ s.end }} · {{ s.hours }} credits
+    </p>
+
+    <div class="actions">
+
+        {% if s.status == 'Requested' and user == s.mentor %}
+
+            <form method="post"
+                  action="{% url 'action' s.pk 'accept' %}">
+                {% csrf_token %}
+                <button class="btn">Accept</button>
+            </form>
+
+            <form method="post"
+                  action="{% url 'action' s.pk 'reject' %}">
+                {% csrf_token %}
+                <button class="ghost">Reject</button>
+            </form>
+
+        {% endif %}
+
+
+        {% if s.status == 'Accepted' or s.status == 'In progress' %}
+
+            {% if user == s.mentor %}
+
+                <a class="ghost"
+                   href="{% url 'set_meeting_link' s.pk %}">
+
+                    {% if s.meeting_url %}
+                        Edit Meeting Link
+                    {% else %}
+                        Set Meeting Link
+                    {% endif %}
+
+                </a>
+
+                {% if s.meeting_url %}
+                    <a class="btn"
+                       href="{% url 'join_session' s.pk %}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Start Teaching
+                    </a>
+                {% endif %}
+
+            {% elif user == s.learner %}
+
+                {% if s.meeting_url %}
+                    <a class="btn"
+                       href="{% url 'join_session' s.pk %}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Join Session
+                    </a>
+                {% else %}
+                    <span class="pill">
+                        Waiting for mentor meeting link
+                    </span>
+                {% endif %}
+
+            {% endif %}
+
+        {% endif %}
+
+
+        {% if s.status == 'Requested' or s.status == 'Accepted' %}
+
+            {% if user == s.learner %}
+                <a class="ghost"
+                   href="{% url 'reschedule' s.pk %}">
+                    Reschedule
+                </a>
+            {% endif %}
+
+            <form method="post"
+                  action="{% url 'action' s.pk 'cancel' %}">
+                {% csrf_token %}
+                <button class="ghost">Cancel</button>
+            </form>
+
+        {% endif %}
+
+
+        {% if s.status == 'Accepted' or s.status == 'In progress' %}
+
+            <form method="post"
+                  action="{% url 'action' s.pk 'confirm' %}">
+                {% csrf_token %}
+                <button class="btn">
+                    Confirm completion
+                </button>
+            </form>
+
+            <form method="post"
+                  action="{% url 'action' s.pk 'dispute' %}">
+                {% csrf_token %}
+
+                <input
+                    name="reason"
+                    required
+                    maxlength="500"
+                    placeholder="Dispute reason"
+                >
+
+                <button class="ghost">Raise dispute</button>
+            </form>
+
+        {% endif %}
+
+
+        {% if s.status == 'Accepted' and user == s.mentor %}
+
+            <form method="post"
+                  action="{% url 'action' s.pk 'start' %}">
+                {% csrf_token %}
+                <button class="ghost">Start session</button>
+            </form>
+
+        {% endif %}
+
+
+        {% if s.status == 'Disputed' and user.is_staff %}
+
+            <form method="post"
+                  action="{% url 'action' s.pk 'resolve_transfer' %}">
+                {% csrf_token %}
+                <button class="btn">Transfer credits</button>
+            </form>
+
+            <form method="post"
+                  action="{% url 'action' s.pk 'resolve_release' %}">
+                {% csrf_token %}
+                <button class="ghost">Release credits</button>
+            </form>
+
+        {% endif %}
+
+
+        {% if s.status == 'Completed' and user == s.learner %}
+
+            <a class="btn"
+               href="{% url 'feedback' s.pk %}">
+                Leave feedback
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</article>
+
+{% empty %}
+
+<article>
+    No sessions yet.
+    <a href="{% url 'mentors' %}">
+        Discover mentors →
+    </a>
+</article>
+
+{% endfor %}
+
+{% endblock %}

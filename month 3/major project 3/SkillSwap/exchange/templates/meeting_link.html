@@ -1,0 +1,55 @@
+{% extends 'exchange/base.html' %}
+
+{% block content %}
+
+<span class="eyebrow">MENTOR WORKSPACE</span>
+<h1>Set Meeting Link</h1>
+
+<article>
+    <h2>{{ session.skill }}</h2>
+
+    <p>
+        Learner: {{ session.learner.username }}
+    </p>
+
+    <p>
+        Mentor: {{ session.mentor.username }}
+    </p>
+
+    <p>
+        {{ session.start }} – {{ session.end }}
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label for="meeting_url">
+            Google Meet Link
+        </label>
+
+        <input
+            type="url"
+            id="meeting_url"
+            name="meeting_url"
+            placeholder="https://meet.google.com/abc-defg-hij"
+            value="{{ session.meeting_url }}"
+            required
+        >
+
+        <p>
+            Create a Google Meet link and paste it here.
+        </p>
+
+        <div class="actions">
+            <button type="submit" class="btn">
+                Save Meeting Link
+            </button>
+
+            <a href="{% url 'sessions' %}" class="ghost">
+                Back to Sessions
+            </a>
+        </div>
+    </form>
+</article>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'exchange/base.html' %}
+
+{% block content %}
+<section class="library-heading">
+    <span class="eyebrow">THE MENTOR LIBRARY</span>
+    <h1>Discover Mentors</h1>
+    <p>Explore the bookshelf and find a mentor to learn from.</p>
+</section>
+
+<form method="get" class="filter library-filter">
+    <input name="skill" placeholder="Search a skill..." value="{{ skill }}">
+    <select name="level" aria-label="Skill level">
+        <option value="">All levels</option>
+        <option value="1" {% if request.GET.level == '1' %}selected{% endif %}>Beginner</option>
+        <option value="2" {% if request.GET.level == '2' %}selected{% endif %}>Intermediate</option>
+        <option value="3" {% if request.GET.level == '3' %}selected{% endif %}>Advanced</option>
+    </select>
+    <button type="submit" class="btn">Search Library</button>
+</form>
+
+<div class="bookshelf">
+    {% for r in results %}
+    <article class="mentor-book">
+        <div class="book-cover">
+            <div class="book-label">SKILLSWAP • MENTOR</div>
+            <div class="book-avatar">{{ r.us.user.username|first|upper }}</div>
+            <h2 class="book-title">{{ r.us.user.username }}</h2>
+            <div class="book-divider" aria-hidden="true">◆ ━━━ ◆</div>
+            <span class="chip">{{ r.us.skill }}</span>
+
+            <div class="book-details">
+                <p>Level {{ r.us.level }}</p>
+                <p>★ {{ r.rating }}/5</p>
+                <p>Match score: {{ r.score }}%</p>
+            </div>
+
+            <small class="book-slot">Next slot: {{ r.slot.start }}</small>
+            <a class="btn book-button" href="{% url 'book' r.us.user.pk %}">Request session →</a>
+        </div>
+    </article>
+    {% empty %}
+    <article class="empty-library">
+        <h2>No matching mentors</h2>
+        <p>Try another skill or add availability to a verified profile.</p>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}
