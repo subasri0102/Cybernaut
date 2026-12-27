@@ -1,0 +1,32 @@
+{% load static %}<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}SkillSwap{% endblock %} · SkillSwap</title><link rel="stylesheet" href="{% static 'exchange/app.css' %}"><script defer src="{% static 'exchange/app.js' %}"></script></head><body>
+<header class="top">
+<div class="nav-brand">
+<button class="hamburger" id="menu" type="button" aria-label="Open navigation menu" aria-controls="side-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="brand" href="{% url 'home' %}"><span class="mark">⇄</span> SkillSwap<span class="dot">.</span></a>
+</div>
+<div class="top-label">Learn · Teach · Exchange</div>
+</header>
+<dialog id="side-menu" class="side-menu" aria-label="Navigation menu">
+<div class="drawer-head"><span class="brand"><span class="mark">⇄</span> SkillSwap<span class="dot">.</span></span><button id="close-menu" class="drawer-close" type="button" aria-label="Close navigation menu">×</button></div>
+{% if user.is_authenticated %}
+<div class="drawer-user">Signed in as <strong>{{ user.username }}</strong></div>
+<nav class="drawer-nav" aria-label="Member navigation">
+<a href="{% url 'dashboard' %}">▦ &nbsp; Overview</a>
+<a href="{% url 'mentors' %}">⌕ &nbsp; Discover</a>
+<a href="{% url 'sessions' %}">◷ &nbsp; Sessions</a>
+<a href="{% url 'wallet' %}">◈ &nbsp; Wallet</a>
+<a href="{% url 'analytics' %}">▥ &nbsp; Analytics</a>
+<a href="{% url 'profile' %}">◎ &nbsp; Profile</a>
+<a href="{% url 'notifications' %}">♧ &nbsp; Alerts <span id="unread" class="pill">·</span></a>
+{% if user.is_staff %}<a href="{% url 'manage' %}">⚙ &nbsp; Admin</a>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="drawer-signout" type="submit">Sign out</button></form>
+</nav>
+{% else %}
+<nav class="drawer-nav" aria-label="Guest navigation">
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'login' %}">Sign in</a>
+<a href="{% url 'register' %}">Join SkillSwap ↗</a>
+</nav>
+{% endif %}
+</dialog>
+<main class="wrap">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main><footer>SkillSwap <span>✳</span> Learn · Teach · Exchange</footer></body></html>
