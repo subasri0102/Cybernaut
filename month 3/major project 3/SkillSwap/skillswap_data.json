@@ -1,0 +1,874 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$qW1ZXaEP8PxXoEZk9SuWF2$J/X4wIufJIqKTzNT0gSJpxrFPT5ZzK1Gvk3ysx5TdmM=",
+    "last_login": "2026-12-25T06:52:53.761Z",
+    "is_superuser": false,
+    "username": "demo_arya",
+    "first_name": "",
+    "last_name": "",
+    "email": "demo_arya@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-25T04:24:17.617Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$fWQXf3q6WHmFQ4uyH1bDGb$EmhDJyAW2yUcD6asbkS34hB3xX8LONOVuwvsa0R8GUE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "demo_kavin",
+    "first_name": "",
+    "last_name": "",
+    "email": "demo_kavin@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-25T04:24:17.976Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$E4rCuyC1HTnleteumdiiPm$2MAOCpXapODk7VFNQMns0TSxtkbFbW4chVUx5uaSFeo=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "demo_meera",
+    "first_name": "",
+    "last_name": "",
+    "email": "demo_meera@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-25T04:24:18.269Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$EjEpgAP8fQvdIgg0SahdT0$ZhJbKLD3gVI2n4wnqbl2tV0L8YESE9IBSQ9WHICrwKY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "demo_rahul",
+    "first_name": "",
+    "last_name": "",
+    "email": "demo_rahul@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-25T04:24:18.552Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$rYZ43kiHS6I2rf11meU6LF$E8eG/Vd8iA116pID6+F8YvIE9YEu6ia8Av3NeyCfNTc=",
+    "last_login": "2026-12-25T06:50:37.637Z",
+    "is_superuser": true,
+    "username": "shree",
+    "first_name": "",
+    "last_name": "",
+    "email": "shree@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-25T04:28:18.028Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$YxfUKWhXnYjy1MRhI1FSn2$tcl2a6vrSv+BAiL3dQ43W/8Q5XmAyLZsj03plDitLpM=",
+    "last_login": "2026-12-25T06:52:12.203Z",
+    "is_superuser": false,
+    "username": "alex",
+    "first_name": "",
+    "last_name": "",
+    "email": "alex@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-25T04:39:43.968Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$a9Pz1Q9YEyMHTrviZD6gnY$yn/6uiTig3U8b32Lt9RiDw5mqEZ/L4pLMhLXJPV/52U=",
+    "last_login": "2026-12-25T07:00:10.346Z",
+    "is_superuser": false,
+    "username": "new_mentor",
+    "first_name": "",
+    "last_name": "",
+    "email": "mentor@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-25T07:00:03.983Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "exchange.profile",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "demo_arya"
+    ],
+    "verified": true,
+    "bio": "Peer mentor in Python"
+  }
+},
+{
+  "model": "exchange.profile",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "demo_kavin"
+    ],
+    "verified": true,
+    "bio": "Peer mentor in UI/UX Design"
+  }
+},
+{
+  "model": "exchange.profile",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "demo_meera"
+    ],
+    "verified": true,
+    "bio": "Peer mentor in Java"
+  }
+},
+{
+  "model": "exchange.profile",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "demo_rahul"
+    ],
+    "verified": true,
+    "bio": "Peer mentor in Data Analysis"
+  }
+},
+{
+  "model": "exchange.profile",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "shree"
+    ],
+    "verified": true,
+    "bio": ""
+  }
+},
+{
+  "model": "exchange.profile",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "alex"
+    ],
+    "verified": true,
+    "bio": ""
+  }
+},
+{
+  "model": "exchange.profile",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "new_mentor"
+    ],
+    "verified": false,
+    "bio": ""
+  }
+},
+{
+  "model": "exchange.skill",
+  "pk": 1,
+  "fields": {
+    "name": "Python",
+    "category": "Programming"
+  }
+},
+{
+  "model": "exchange.skill",
+  "pk": 2,
+  "fields": {
+    "name": "UI/UX Design",
+    "category": "Design"
+  }
+},
+{
+  "model": "exchange.skill",
+  "pk": 3,
+  "fields": {
+    "name": "Java",
+    "category": "Programming"
+  }
+},
+{
+  "model": "exchange.skill",
+  "pk": 4,
+  "fields": {
+    "name": "Public Speaking",
+    "category": "Communication"
+  }
+},
+{
+  "model": "exchange.skill",
+  "pk": 5,
+  "fields": {
+    "name": "Data Analysis",
+    "category": "Data"
+  }
+},
+{
+  "model": "exchange.skill",
+  "pk": 6,
+  "fields": {
+    "name": "Web Development",
+    "category": "Programming"
+  }
+},
+{
+  "model": "exchange.userskill",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "demo_arya"
+    ],
+    "skill": 1,
+    "level": 2,
+    "teaching": true
+  }
+},
+{
+  "model": "exchange.userskill",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "demo_kavin"
+    ],
+    "skill": 2,
+    "level": 2,
+    "teaching": true
+  }
+},
+{
+  "model": "exchange.userskill",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "demo_meera"
+    ],
+    "skill": 3,
+    "level": 2,
+    "teaching": true
+  }
+},
+{
+  "model": "exchange.userskill",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "demo_rahul"
+    ],
+    "skill": 5,
+    "level": 2,
+    "teaching": true
+  }
+},
+{
+  "model": "exchange.availability",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "demo_arya"
+    ],
+    "start": "2026-12-27T04:00:00Z",
+    "end": "2026-12-27T09:00:00Z"
+  }
+},
+{
+  "model": "exchange.availability",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "demo_kavin"
+    ],
+    "start": "2026-12-27T04:00:00Z",
+    "end": "2026-12-27T09:00:00Z"
+  }
+},
+{
+  "model": "exchange.availability",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "demo_meera"
+    ],
+    "start": "2026-12-27T04:00:00Z",
+    "end": "2026-12-27T09:00:00Z"
+  }
+},
+{
+  "model": "exchange.availability",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "demo_rahul"
+    ],
+    "start": "2026-12-27T04:00:00Z",
+    "end": "2026-12-27T09:00:00Z"
+  }
+},
+{
+  "model": "exchange.wallet",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "demo_arya"
+    ],
+    "available": 3,
+    "reserved": 0,
+    "issued": true
+  }
+},
+{
+  "model": "exchange.wallet",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "demo_kavin"
+    ],
+    "available": 3,
+    "reserved": 0,
+    "issued": true
+  }
+},
+{
+  "model": "exchange.wallet",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "demo_meera"
+    ],
+    "available": 3,
+    "reserved": 0,
+    "issued": true
+  }
+},
+{
+  "model": "exchange.wallet",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "demo_rahul"
+    ],
+    "available": 3,
+    "reserved": 0,
+    "issued": true
+  }
+},
+{
+  "model": "exchange.wallet",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "shree"
+    ],
+    "available": 3,
+    "reserved": 0,
+    "issued": true
+  }
+},
+{
+  "model": "exchange.wallet",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "alex"
+    ],
+    "available": 2,
+    "reserved": 1,
+    "issued": true
+  }
+},
+{
+  "model": "exchange.wallet",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "new_mentor"
+    ],
+    "available": 0,
+    "reserved": 0,
+    "issued": false
+  }
+},
+{
+  "model": "exchange.session",
+  "pk": 1,
+  "fields": {
+    "learner": [
+      "demo_arya"
+    ],
+    "mentor": [
+      "demo_kavin"
+    ],
+    "skill": 2,
+    "start": "2026-12-18T04:24:18.835Z",
+    "hours": 1,
+    "status": "Completed",
+    "learner_confirmed": true,
+    "mentor_confirmed": true,
+    "meeting_url": "",
+    "created": "2026-12-25T04:24:18.835Z"
+  }
+},
+{
+  "model": "exchange.session",
+  "pk": 2,
+  "fields": {
+    "learner": [
+      "demo_kavin"
+    ],
+    "mentor": [
+      "demo_meera"
+    ],
+    "skill": 3,
+    "start": "2026-12-17T04:24:18.845Z",
+    "hours": 1,
+    "status": "Completed",
+    "learner_confirmed": true,
+    "mentor_confirmed": true,
+    "meeting_url": "",
+    "created": "2026-12-25T04:24:18.845Z"
+  }
+},
+{
+  "model": "exchange.session",
+  "pk": 3,
+  "fields": {
+    "learner": [
+      "demo_meera"
+    ],
+    "mentor": [
+      "demo_rahul"
+    ],
+    "skill": 5,
+    "start": "2026-12-16T04:24:18.855Z",
+    "hours": 1,
+    "status": "Completed",
+    "learner_confirmed": true,
+    "mentor_confirmed": true,
+    "meeting_url": "",
+    "created": "2026-12-25T04:24:18.855Z"
+  }
+},
+{
+  "model": "exchange.session",
+  "pk": 4,
+  "fields": {
+    "learner": [
+      "demo_rahul"
+    ],
+    "mentor": [
+      "demo_arya"
+    ],
+    "skill": 1,
+    "start": "2026-12-15T04:24:18.865Z",
+    "hours": 1,
+    "status": "Completed",
+    "learner_confirmed": true,
+    "mentor_confirmed": true,
+    "meeting_url": "",
+    "created": "2026-12-25T04:24:18.865Z"
+  }
+},
+{
+  "model": "exchange.session",
+  "pk": 5,
+  "fields": {
+    "learner": [
+      "alex"
+    ],
+    "mentor": [
+      "demo_arya"
+    ],
+    "skill": 1,
+    "start": "2026-12-27T04:30:00Z",
+    "hours": 1,
+    "status": "Cancelled",
+    "learner_confirmed": false,
+    "mentor_confirmed": false,
+    "meeting_url": "",
+    "created": "2026-12-25T04:41:49.303Z"
+  }
+},
+{
+  "model": "exchange.session",
+  "pk": 6,
+  "fields": {
+    "learner": [
+      "alex"
+    ],
+    "mentor": [
+      "demo_arya"
+    ],
+    "skill": 1,
+    "start": "2026-12-27T04:30:00Z",
+    "hours": 1,
+    "status": "Accepted",
+    "learner_confirmed": false,
+    "mentor_confirmed": false,
+    "meeting_url": "",
+    "created": "2026-12-25T06:08:37.059Z"
+  }
+},
+{
+  "model": "exchange.transaction",
+  "pk": 1,
+  "fields": {
+    "wallet": 1,
+    "session": null,
+    "kind": "Starter",
+    "amount": 3,
+    "created": "2026-12-25T04:24:17.959Z"
+  }
+},
+{
+  "model": "exchange.transaction",
+  "pk": 2,
+  "fields": {
+    "wallet": 2,
+    "session": null,
+    "kind": "Starter",
+    "amount": 3,
+    "created": "2026-12-25T04:24:18.253Z"
+  }
+},
+{
+  "model": "exchange.transaction",
+  "pk": 3,
+  "fields": {
+    "wallet": 3,
+    "session": null,
+    "kind": "Starter",
+    "amount": 3,
+    "created": "2026-12-25T04:24:18.538Z"
+  }
+},
+{
+  "model": "exchange.transaction",
+  "pk": 4,
+  "fields": {
+    "wallet": 4,
+    "session": null,
+    "kind": "Starter",
+    "amount": 3,
+    "created": "2026-12-25T04:24:18.819Z"
+  }
+},
+{
+  "model": "exchange.transaction",
+  "pk": 5,
+  "fields": {
+    "wallet": 5,
+    "session": null,
+    "kind": "Starter",
+    "amount": 3,
+    "created": "2026-12-25T04:38:15.390Z"
+  }
+},
+{
+  "model": "exchange.transaction",
+  "pk": 6,
+  "fields": {
+    "wallet": 6,
+    "session": null,
+    "kind": "Starter",
+    "amount": 3,
+    "created": "2026-12-25T04:40:36.112Z"
+  }
+},
+{
+  "model": "exchange.transaction",
+  "pk": 7,
+  "fields": {
+    "wallet": 6,
+    "session": 5,
+    "kind": "Reserve",
+    "amount": -1,
+    "created": "2026-12-25T04:49:06.338Z"
+  }
+},
+{
+  "model": "exchange.transaction",
+  "pk": 8,
+  "fields": {
+    "wallet": 6,
+    "session": 5,
+    "kind": "Release",
+    "amount": 1,
+    "created": "2026-12-25T06:06:40.359Z"
+  }
+},
+{
+  "model": "exchange.transaction",
+  "pk": 9,
+  "fields": {
+    "wallet": 6,
+    "session": 6,
+    "kind": "Reserve",
+    "amount": -1,
+    "created": "2026-12-25T06:48:57.903Z"
+  }
+},
+{
+  "model": "exchange.feedback",
+  "pk": 1,
+  "fields": {
+    "session": 1,
+    "rating": 5,
+    "comment": "Helpful peer session."
+  }
+},
+{
+  "model": "exchange.feedback",
+  "pk": 2,
+  "fields": {
+    "session": 2,
+    "rating": 5,
+    "comment": "Helpful peer session."
+  }
+},
+{
+  "model": "exchange.feedback",
+  "pk": 3,
+  "fields": {
+    "session": 3,
+    "rating": 5,
+    "comment": "Helpful peer session."
+  }
+},
+{
+  "model": "exchange.feedback",
+  "pk": 4,
+  "fields": {
+    "session": 4,
+    "rating": 5,
+    "comment": "Helpful peer session."
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "shree"
+    ],
+    "message": "Your profile is verified. Starter credits issued.",
+    "read": true,
+    "created": "2026-12-25T04:38:15.395Z"
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "alex"
+    ],
+    "message": "Your profile is verified. Starter credits issued.",
+    "read": false,
+    "created": "2026-12-25T04:40:36.120Z"
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "demo_arya"
+    ],
+    "message": "New session request",
+    "read": true,
+    "created": "2026-12-25T04:41:49.357Z"
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "alex"
+    ],
+    "message": "Python: Accepted",
+    "read": false,
+    "created": "2026-12-25T04:49:06.340Z"
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "demo_arya"
+    ],
+    "message": "Python: Accepted",
+    "read": false,
+    "created": "2026-12-25T04:49:06.340Z"
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "alex"
+    ],
+    "message": "Python: Cancelled",
+    "read": false,
+    "created": "2026-12-25T06:06:40.389Z"
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "demo_arya"
+    ],
+    "message": "Python: Cancelled",
+    "read": false,
+    "created": "2026-12-25T06:06:40.392Z"
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "demo_arya"
+    ],
+    "message": "New session request",
+    "read": false,
+    "created": "2026-12-25T06:08:37.113Z"
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "alex"
+    ],
+    "message": "Python: Accepted",
+    "read": false,
+    "created": "2026-12-25T06:48:57.915Z"
+  }
+},
+{
+  "model": "exchange.notification",
+  "pk": 10,
+  "fields": {
+    "user": [
+      "demo_arya"
+    ],
+    "message": "Python: Accepted",
+    "read": false,
+    "created": "2026-12-25T06:48:57.917Z"
+  }
+},
+{
+  "model": "exchange.auditlog",
+  "pk": 1,
+  "fields": {
+    "actor": [
+      "shree"
+    ],
+    "action": "Verified shree",
+    "created": "2026-12-25T04:38:15.393Z"
+  }
+},
+{
+  "model": "exchange.auditlog",
+  "pk": 2,
+  "fields": {
+    "actor": [
+      "shree"
+    ],
+    "action": "Verified alex",
+    "created": "2026-12-25T04:40:36.115Z"
+  }
+},
+{
+  "model": "exchange.auditlog",
+  "pk": 3,
+  "fields": {
+    "actor": [
+      "alex"
+    ],
+    "action": "Requested session 5",
+    "created": "2026-12-25T04:41:49.390Z"
+  }
+},
+{
+  "model": "exchange.auditlog",
+  "pk": 4,
+  "fields": {
+    "actor": [
+      "demo_arya"
+    ],
+    "action": "Session 5: accept",
+    "created": "2026-12-25T04:49:06.340Z"
+  }
+},
+{
+  "model": "exchange.auditlog",
+  "pk": 5,
+  "fields": {
+    "actor": [
+      "alex"
+    ],
+    "action": "Session 5: cancel",
+    "created": "2026-12-25T06:06:40.393Z"
+  }
+},
+{
+  "model": "exchange.auditlog",
+  "pk": 6,
+  "fields": {
+    "actor": [
+      "alex"
+    ],
+    "action": "Requested session 6",
+    "created": "2026-12-25T06:08:37.142Z"
+  }
+},
+{
+  "model": "exchange.auditlog",
+  "pk": 7,
+  "fields": {
+    "actor": [
+      "demo_arya"
+    ],
+    "action": "Session 6: accept",
+    "created": "2026-12-25T06:48:57.922Z"
+  }
+}
+]
